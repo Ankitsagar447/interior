@@ -33,10 +33,134 @@
 	<link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="css/owl.carousel.css">
 	<link rel="stylesheet" href="css/main.css">
+	<style>
+		/* Custom Success Modal Styles */
+		.custom-modal-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.5);
+			backdrop-filter: blur(5px);
+			/* Modern blur effect */
+			display: none;
+			justify-content: center;
+			align-items: center;
+			z-index: 9999;
+			opacity: 0;
+			transition: opacity 0.4s ease;
+		}
+
+		.custom-modal-overlay.show {
+			display: flex;
+			opacity: 1;
+		}
+
+		.custom-modal {
+			background: #fff;
+			padding: 40px;
+			border-radius: 15px;
+			/* Softer corners */
+			text-align: center;
+			max-width: 400px;
+			width: 90%;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+			transform: translateY(50px) scale(0.9);
+			/* Start slightly lower and smaller */
+			transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+			/* Bouncy effect */
+			position: relative;
+		}
+
+		.custom-modal-overlay.show .custom-modal {
+			transform: translateY(0) scale(1);
+		}
+
+		.custom-modal-icon {
+			font-size: 60px;
+			color: #c6b069;
+			margin-bottom: 20px;
+			animation: pulse 2s infinite;
+		}
+
+		@keyframes pulse {
+			0% {
+				transform: scale(1);
+				text-shadow: 0 0 0 rgba(198, 176, 105, 0.7);
+			}
+
+			70% {
+				transform: scale(1.1);
+				text-shadow: 0 0 20px rgba(198, 176, 105, 0);
+			}
+
+			100% {
+				transform: scale(1);
+				text-shadow: 0 0 0 rgba(198, 176, 105, 0);
+			}
+		}
+
+		.custom-modal h3 {
+			font-family: "Poppins", sans-serif;
+			color: #222;
+			font-weight: 600;
+			margin-bottom: 10px;
+			font-size: 24px;
+		}
+
+		.custom-modal p {
+			font-family: "Poppins", sans-serif;
+			color: #777;
+			margin-bottom: 30px;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+
+		.custom-modal .primary-btn {
+			background: #c6b069;
+			color: #fff;
+			border: none;
+			border-radius: 30px;
+			padding: 12px 35px;
+			cursor: pointer;
+			font-family: "Poppins", sans-serif;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			text-decoration: none;
+			display: inline-block;
+			box-shadow: 0 5px 15px rgba(198, 176, 105, 0.4);
+		}
+
+		.custom-modal .primary-btn:hover {
+			background: #b39d5b;
+			color: #fff;
+			transform: translateY(-2px);
+			box-shadow: 0 8px 20px rgba(198, 176, 105, 0.6);
+		}
+	</style>
 </head>
 
 <body>
 	<header id="header" id="home">
+		<div class="header-top">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 col-sm-6 col-4 header-top-left no-padding">
+						<a href="tel:+91 9314857160">+91 9314857160</a>
+						<a href="mailto:support@interiorcom">support@interiorcom</a>
+					</div>
+					<div class="col-lg-6 col-sm-6 col-8 header-top-right no-padding">
+						<ul>
+							<li><a href="#"><i class="fa fa-facebook"></i></a></li>
+							<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+							<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+							<li><a href="#"><i class="fa fa-behance"></i></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
 		<div class="container main-menu">
 			<div class="row align-items-center justify-content-between d-flex">
 				<div id="logo">
@@ -47,6 +171,25 @@
 						<li class="menu-active"><a href="index.html">Home</a></li>
 						<li><a href="about.html">About</a></li>
 						<li><a href="services.html">Services</a></li>
+						<li><a href="projects.html">Projects</a></li>
+						<li class="menu-has-children"><a href="#">Blog</a>
+							<ul>
+								<li><a href="blog-home.html">Blog Home</a></li>
+								<li><a href="blog-single.html">Blog Single</a></li>
+							</ul>
+						</li>
+						<li class="menu-has-children"><a href="#">Pages</a>
+							<ul>
+								<li><a href="project-details.html">Project Details</a></li>
+								<li><a href="elements.html">Elements</a></li>
+								<li class="menu-has-children"><a href="#">Level 2 </a>
+									<ul>
+										<li><a href="#">Item One</a></li>
+										<li><a href="#">Item Two</a></li>
+									</ul>
+								</li>
+							</ul>
+						</li>
 						<li><a href="contact.html">Contact</a></li>
 					</ul>
 				</nav><!-- #nav-menu-container -->
@@ -75,16 +218,19 @@
 	<section class="contact-page-area section-gap">
 		<div class="container">
 			<div class="row">
-				<div class="map-wrap" style="width:100%; height: 445px;" id="map"></div>
+				<div class="map-wrap" style="width:100%; height: 445px;">
+					<iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+						src="https://maps.google.com/maps?q=Vaishali%20Nagar%2C%20Jaipur%2C%20Rajasthan&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+				</div>
 				<div class="col-lg-4 d-flex flex-column address-wrap">
 					<div class="single-contact-address d-flex flex-row">
 						<div class="icon">
 							<span class="lnr lnr-home"></span>
 						</div>
 						<div class="contact-details">
-							<h5>Binghamton, New York</h5>
+							<h5>Vaishali Nagar, Jaipur (Rajasthan)</h5>
 							<p>
-								4343 Hinkle Deegan Lake Road
+
 							</p>
 						</div>
 					</div>
@@ -93,7 +239,7 @@
 							<span class="lnr lnr-phone-handset"></span>
 						</div>
 						<div class="contact-details">
-							<h5>00 (958) 9865 562</h5>
+							<h5>+91 9314857160</h5>
 							<p>Mon to Fri 9am to 6 pm</p>
 						</div>
 					</div>
@@ -102,14 +248,15 @@
 							<span class="lnr lnr-envelope"></span>
 						</div>
 						<div class="contact-details">
-							<h5>support@colorlib.com</h5>
+							<h5>support@interiorcom</h5>
 							<p>Send us your query anytime!</p>
 						</div>
 					</div>
 				</div>
 				<div class="col-lg-8">
-					<form class="form-area " id="myForm" action="https://themewagon.github.io/interior/mail.php"
-						method="post" class="contact-form text-right">
+					<form class="form-area contact-form text-right" id="form" action="https://api.web3forms.com/submit"
+						method="POST">
+						<input type="hidden" name="access_key" value="e4b1e701-3819-4d52-9bb2-e027de8995cb">
 						<div class="row">
 							<div class="col-lg-6 form-group">
 								<input name="name" placeholder="Enter your name" onfocus="this.placeholder = ''"
@@ -132,7 +279,8 @@
 							</div>
 							<div class="col-lg-12">
 								<div class="alert-msg" style="text-align: left;"></div>
-								<button class="genric-btn primary circle" style="float: right;">Send Message</button>
+								<button type="submit" class="genric-btn primary circle" style="float: right;">Send
+									Message</button>
 							</div>
 						</div>
 					</form>
@@ -153,24 +301,38 @@
 							If you own an Iphone, you’ve probably already worked out how much fun it is to use it to
 							watch movies-it has that.
 						</p>
-
+						<p class="footer-text">
+							<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+							Copyright &copy;
+							<script>document.write(new Date().getFullYear());</script> All rights reserved | This
+							template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a
+								href="https://colorlib.com/" target="_blank">Colorlib</a> and distributed by <a
+								href="https://themewagon.com/" target="_blank">ThemeWagon</a>
+							<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						</p>
 					</div>
 				</div>
 				<div class="col-lg-5  col-md-6 col-sm-6">
-					<!-- <div class="single-footer-widget">
-								<h6>Newsletter</h6>
-								<p>Stay update with our latest</p>
-								<div class="" id="mc_embed_signup">
-									<form target="_blank" novalidate="true" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01" method="get" class="form-inline">
-										<input class="form-control" name="EMAIL" placeholder="Email Address" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Email Address'" required="" type="email">
-			                            	<button class="click-btn btn btn-default"><i class="lnr lnr-arrow-right" aria-hidden="true"></i></button>
-			                            	<div style="position: absolute; left: -5000px;">
-												<input name="b_36c4fd991d266f23781ded980_aefe40901a" tabindex="-1" value="" type="text">
-											</div>
-										<div class="info"></div>
-									</form>
+					<div class="single-footer-widget">
+						<h6>Newsletter</h6>
+						<p>Stay update with our latest</p>
+						<div class="" id="mc_embed_signup">
+							<form target="_blank" novalidate="true"
+								action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01"
+								method="get" class="form-inline">
+								<input class="form-control" name="EMAIL" placeholder="Email Address"
+									onfocus="this.placeholder = ''" onblur="this.placeholder = 'Email Address'"
+									required="" type="email">
+								<button class="click-btn btn btn-default"><i class="lnr lnr-arrow-right"
+										aria-hidden="true"></i></button>
+								<div style="position: absolute; left: -5000px;">
+									<input name="b_36c4fd991d266f23781ded980_aefe40901a" tabindex="-1" value=""
+										type="text">
 								</div>
-							</div> -->
+								<div class="info"></div>
+							</form>
+						</div>
+					</div>
 				</div>
 				<div class="col-lg-2 col-md-6 col-sm-6 social-widget">
 					<div class="single-footer-widget">
@@ -194,8 +356,7 @@
 		integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
 		crossorigin="anonymous"></script>
 	<script src="js/vendor/bootstrap.min.js"></script>
-	<script type="text/javascript"
-		src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBhOdIF3Y9382fqJYt5I_sswSrEw5eihAA"></script>
+
 	<script src="js/easing.min.js"></script>
 	<script src="js/hoverIntent.js"></script>
 	<script src="js/superfish.min.js"></script>
@@ -203,8 +364,20 @@
 	<script src="js/jquery.magnific-popup.min.js"></script>
 	<script src="js/owl.carousel.min.js"></script>
 	<script src="js/jquery.nice-select.min.js"></script>
-	<script src="js/mail-script.js"></script>
+	<script src="js/contact-form.js"></script>
 	<script src="js/main.js"></script>
+	<!-- Custom Success Modal -->
+	<div class="custom-modal-overlay" id="successModal">
+		<div class="custom-modal">
+			<div class="custom-modal-icon">
+				<span class="lnr lnr-checkmark-circle"></span>
+			</div>
+			<h3>Success!</h3>
+			<p>Your message has been sent successfully. We will get back to you soon.</p>
+			<button class="primary-btn" id="closeModalBtn">Close</button>
+		</div>
+	</div>
+
 </body>
 
 <!-- Mirrored from themewagon.github.io/interior/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 11 Feb 2026 17:30:54 GMT -->

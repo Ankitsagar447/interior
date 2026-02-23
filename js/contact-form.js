@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const formData = new FormData(form);
         // access_key is now in the HTML, but we can keep this or rely on the hidden input.
         // If it's in HTML, we don't strictly need to append it again, but standard formData covers it.
-        // formData.append("access_key", "e4b1e701-3819-4d52-9bb2-e027de8995cb"); 
+        // formData.append("access_key", "ba7b68c0-1276-4462-abf5-fb748659d475"); 
 
         const originalText = submitBtn.textContent;
 

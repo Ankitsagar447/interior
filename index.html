@@ -33,6 +33,7 @@
 	<link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="css/owl.carousel.css">
 	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="css/chatbot.css">
 </head>
 
 <body>
@@ -646,6 +647,65 @@
 	<script src="js/jquery.nice-select.min.js"></script>
 	<script src="js/mail-script.js"></script>
 	<script src="js/main.js"></script>
+
+	<!-- Chatbot Widget -->
+	<div class="chatbot-container">
+		<button id="chatbot-toggle-btn" class="chatbot-toggle-btn">
+			<img src="img/bot-logo.png" alt="Chat">
+		</button>
+		
+		<div id="chatbot-window" class="chatbot-window linktree-style">
+			
+			<!-- View 1: Links (Default) -->
+			<div id="chatbot-links-view" class="chatbot-view active">
+				<button id="chatbot-close-btn" class="chatbot-close-btn top-right">&times;</button>
+				<div class="chatbot-profile">
+					<div class="avatar-wrapper">
+						<img src="img/bot-logo.png" alt="Profile" class="chatbot-avatar">
+					</div>
+					<h3>Interior Studio</h3>
+					<p>Precise concept design for stylish living</p>
+				</div>
+				<div class="chatbot-big-buttons">
+					<a href="#" class="big-btn"><i class="fa fa-instagram"></i> Instagram</a>
+					<a href="#" class="big-btn"><i class="fa fa-facebook"></i> Facebook</a>
+					<button id="chatbot-open-form-btn" class="big-btn primary"><i class="fa fa-envelope"></i> Contact Us</button>
+				</div>
+				<div class="chatbot-small-socials">
+					<a href="#"><i class="fa fa-twitter"></i></a>
+					<a href="#"><i class="fa fa-youtube-play"></i></a>
+					<a href="#"><i class="fa fa-linkedin"></i></a>
+				</div>
+			</div>
+
+			<!-- View 2: Form -->
+			<div id="chatbot-form-view" class="chatbot-view">
+				<div class="chatbot-header">
+					<button id="chatbot-back-btn" class="chatbot-back-btn"><i class="fa fa-arrow-left"></i></button>
+					<h4>Contact Us</h4>
+					<button id="chatbot-close-btn-2" class="chatbot-close-btn">&times;</button>
+				</div>
+				<div class="chatbot-messages lead-bot-view">
+					<p class="form-intro">Leave us a message and we'll get back to you shortly.</p>
+					
+					<form id="chatbot-form" class="chatbot-form">
+						<input type="hidden" name="access_key" value="ba7b68c0-1276-4462-abf5-fb748659d475">
+						<input type="text" name="name" placeholder="Your Name" required class="chatbot-input">
+						<input type="email" name="email" placeholder="Your Email" required class="chatbot-input">
+						<textarea name="message" placeholder="Your Message" required class="chatbot-textarea" rows="3"></textarea>
+						<button type="submit" class="chatbot-submit-btn">Send Message</button>
+					</form>
+					
+					<div id="chatbot-success-msg" class="chatbot-success-msg" style="display: none;">
+						<i class="fa fa-check-circle"></i>
+						<p>Message sent successfully!</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="js/chatbot.js"></script>
 </body>
 
 <!-- Mirrored from themewagon.github.io/interior/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 11 Feb 2026 17:30:10 GMT -->
